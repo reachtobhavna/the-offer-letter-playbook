@@ -1,0 +1,1513 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Offer Letter — A community-built system for landing roles that fit</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;700&family=Outfit:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #0a0a08;
+  --bg2: #111110;
+  --bg3: #1a1a17;
+  --bg4: #222220;
+  --border: rgba(255,255,255,0.08);
+  --border-med: rgba(255,255,255,0.14);
+  --amber: #E8A020;
+  --amber-dim: #a06e10;
+  --amber-bg: rgba(232,160,32,0.08);
+  --amber-bg2: rgba(232,160,32,0.14);
+  --green: #4CAF50;
+  --green-bg: rgba(76,175,80,0.1);
+  --blue: #5B9BD5;
+  --blue-bg: rgba(91,155,213,0.1);
+  --coral: #E07050;
+  --coral-bg: rgba(224,112,80,0.1);
+  --text: #f0ede8;
+  --text2: #a09a90;
+  --text3: #6a6460;
+  --radius: 10px;
+  --radius-lg: 16px;
+  --sidebar-w: 260px;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: 'Outfit', sans-serif;
+  font-size: 15px;
+  line-height: 1.6;
+  min-height: 100vh;
+}
+
+/* ── LANDING PAGE ── */
+#landing {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  position: relative;
+  overflow: hidden;
+}
+
+.landing-grid {
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(rgba(232,160,32,0.04) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(232,160,32,0.04) 1px, transparent 1px);
+  background-size: 60px 60px;
+  pointer-events: none;
+}
+
+.landing-glow {
+  position: absolute;
+  top: -200px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 600px;
+  height: 600px;
+  background: radial-gradient(circle, rgba(232,160,32,0.12) 0%, transparent 70%);
+  pointer-events: none;
+}
+
+.landing-nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 24px 48px;
+  border-bottom: 1px solid var(--border);
+  position: relative;
+  z-index: 10;
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-family: 'Outfit', sans-serif;
+  font-weight: 600;
+  font-size: 14px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--amber);
+}
+
+.logo-mark {
+  width: 32px;
+  height: 32px;
+  border: 1.5px solid var(--amber);
+  border-radius: 6px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: 'Playfair Display', serif;
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--amber);
+}
+
+.landing-hero {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 80px 40px;
+  position: relative;
+  z-index: 10;
+}
+
+.hero-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: var(--amber-bg);
+  border: 1px solid rgba(232,160,32,0.3);
+  border-radius: 100px;
+  padding: 6px 16px;
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--amber);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  margin-bottom: 32px;
+  animation: fadeUp 0.6s ease both;
+}
+
+.hero-badge-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--amber);
+  animation: pulse 2s ease infinite;
+}
+
+@keyframes pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.3; }
+}
+
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(16px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.hero-title {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(48px, 7vw, 84px);
+  font-weight: 700;
+  line-height: 1.05;
+  color: var(--text);
+  margin-bottom: 24px;
+  animation: fadeUp 0.6s 0.1s ease both;
+}
+
+.hero-title em {
+  font-style: italic;
+  color: var(--amber);
+}
+
+.hero-sub {
+  font-size: 18px;
+  font-weight: 300;
+  color: var(--text2);
+  max-width: 540px;
+  margin-bottom: 48px;
+  line-height: 1.7;
+  animation: fadeUp 0.6s 0.2s ease both;
+}
+
+.hero-modules {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  justify-content: center;
+  margin-bottom: 48px;
+  animation: fadeUp 0.6s 0.3s ease both;
+}
+
+.module-pill {
+  background: var(--bg3);
+  border: 1px solid var(--border);
+  border-radius: 100px;
+  padding: 6px 14px;
+  font-size: 12px;
+  color: var(--text2);
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.module-pill-num {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px;
+  color: var(--amber);
+  font-weight: 500;
+}
+
+.hero-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  background: var(--amber);
+  color: #0a0a08;
+  border: none;
+  border-radius: var(--radius);
+  padding: 16px 32px;
+  font-family: 'Outfit', sans-serif;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s;
+  animation: fadeUp 0.6s 0.4s ease both;
+  text-decoration: none;
+}
+
+.hero-cta:hover {
+  background: #f0b030;
+  transform: translateY(-2px);
+}
+
+.hero-cta-arrow {
+  font-size: 18px;
+  transition: transform 0.2s;
+}
+
+.hero-cta:hover .hero-cta-arrow { transform: translateX(4px); }
+
+.hero-stats {
+  display: flex;
+  gap: 48px;
+  margin-top: 64px;
+  padding-top: 48px;
+  border-top: 1px solid var(--border);
+  animation: fadeUp 0.6s 0.5s ease both;
+}
+
+.hero-stat { text-align: center; }
+.hero-stat-num {
+  font-family: 'Playfair Display', serif;
+  font-size: 36px;
+  font-weight: 700;
+  color: var(--amber);
+}
+.hero-stat-lbl { font-size: 12px; color: var(--text3); text-transform: uppercase; letter-spacing: 0.06em; margin-top: 4px; }
+
+/* ── OS APP LAYOUT ── */
+#app {
+  display: none;
+  min-height: 100vh;
+  flex-direction: column;
+}
+
+#app.visible { display: flex; }
+
+.app-topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 32px;
+  height: 60px;
+  border-bottom: 1px solid var(--border);
+  background: var(--bg);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+
+.app-logo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-weight: 600;
+  font-size: 13px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--amber);
+}
+
+.topbar-progress {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 12px;
+  color: var(--text3);
+}
+
+.topbar-bar {
+  width: 120px;
+  height: 3px;
+  background: var(--bg3);
+  border-radius: 2px;
+  overflow: hidden;
+}
+
+.topbar-bar-fill {
+  height: 100%;
+  background: var(--amber);
+  border-radius: 2px;
+  transition: width 0.4s;
+}
+
+.topbar-back {
+  background: none;
+  border: 1px solid var(--border);
+  color: var(--text2);
+  border-radius: 8px;
+  padding: 6px 14px;
+  font-family: 'Outfit', sans-serif;
+  font-size: 12px;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+.topbar-back:hover { border-color: var(--border-med); color: var(--text); }
+
+.app-body {
+  display: flex;
+  flex: 1;
+}
+
+/* ── SIDEBAR ── */
+.sidebar {
+  width: var(--sidebar-w);
+  min-width: var(--sidebar-w);
+  border-right: 1px solid var(--border);
+  background: var(--bg2);
+  display: flex;
+  flex-direction: column;
+  position: sticky;
+  top: 60px;
+  height: calc(100vh - 60px);
+  overflow-y: auto;
+}
+
+.sidebar-section-label {
+  padding: 20px 20px 8px;
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--text3);
+}
+
+.nav-module {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 20px;
+  cursor: pointer;
+  transition: background 0.15s;
+  border-left: 2px solid transparent;
+  position: relative;
+}
+
+.nav-module:hover { background: var(--bg3); }
+.nav-module.active { background: var(--amber-bg); border-left-color: var(--amber); }
+
+.nav-module-icon {
+  width: 32px;
+  height: 32px;
+  border-radius: 8px;
+  background: var(--bg3);
+  border: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 14px;
+  flex-shrink: 0;
+  transition: all 0.2s;
+}
+
+.nav-module.active .nav-module-icon {
+  background: var(--amber-bg2);
+  border-color: rgba(232,160,32,0.4);
+}
+
+.nav-module-info { flex: 1; min-width: 0; }
+.nav-module-num {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 9px;
+  color: var(--text3);
+  margin-bottom: 2px;
+}
+.nav-module-name {
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--text2);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.nav-module.active .nav-module-name { color: var(--amber); }
+
+.nav-module-check {
+  font-size: 11px;
+  color: var(--green);
+  flex-shrink: 0;
+}
+
+.sidebar-footer {
+  margin-top: auto;
+  padding: 16px 20px;
+  border-top: 1px solid var(--border);
+}
+
+.overall-label {
+  display: flex;
+  justify-content: space-between;
+  font-size: 11px;
+  color: var(--text3);
+  margin-bottom: 8px;
+}
+
+.overall-bar {
+  height: 4px;
+  background: var(--bg4);
+  border-radius: 2px;
+  overflow: hidden;
+  margin-bottom: 6px;
+}
+
+.overall-bar-fill {
+  height: 100%;
+  background: linear-gradient(90deg, var(--amber-dim), var(--amber));
+  border-radius: 2px;
+  transition: width 0.5s;
+}
+
+/* ── MAIN CONTENT ── */
+.main-content {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.module-header {
+  padding: 32px 40px 28px;
+  border-bottom: 1px solid var(--border);
+  background: var(--bg2);
+}
+
+.module-header-meta {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 12px;
+}
+
+.module-num-badge {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px;
+  background: var(--amber-bg);
+  color: var(--amber);
+  border: 1px solid rgba(232,160,32,0.3);
+  border-radius: 4px;
+  padding: 2px 8px;
+  font-weight: 500;
+}
+
+.module-tag {
+  font-size: 11px;
+  padding: 2px 10px;
+  border-radius: 100px;
+  font-weight: 500;
+}
+
+.module-progress-text {
+  font-size: 12px;
+  color: var(--text3);
+  margin-left: auto;
+}
+
+.module-title {
+  font-family: 'Playfair Display', serif;
+  font-size: 32px;
+  font-weight: 700;
+  color: var(--text);
+  margin-bottom: 8px;
+}
+
+.module-desc {
+  font-size: 14px;
+  color: var(--text2);
+  line-height: 1.7;
+  max-width: 600px;
+}
+
+.module-prog-bar {
+  height: 3px;
+  background: var(--bg4);
+  margin-top: 20px;
+  border-radius: 2px;
+  overflow: hidden;
+}
+
+.module-prog-fill {
+  height: 100%;
+  background: var(--amber);
+  border-radius: 2px;
+  transition: width 0.4s;
+}
+
+.module-body {
+  flex: 1;
+  overflow-y: auto;
+  padding: 32px 40px;
+}
+
+/* ── SECTION HEADINGS ── */
+.section-heading {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 16px;
+  margin-top: 32px;
+}
+
+.section-heading:first-child { margin-top: 0; }
+
+.section-heading-line {
+  flex: 1;
+  height: 1px;
+  background: var(--border);
+}
+
+.section-heading-label {
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--text3);
+  white-space: nowrap;
+}
+
+/* ── CHECKLIST ── */
+.checklist { display: flex; flex-direction: column; gap: 8px; }
+
+.check-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  padding: 14px 16px;
+  background: var(--bg3);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  cursor: pointer;
+  transition: all 0.2s;
+  user-select: none;
+}
+
+.check-item:hover { border-color: var(--border-med); background: var(--bg4); }
+.check-item.done { opacity: 0.55; }
+
+.checkbox {
+  width: 20px;
+  height: 20px;
+  border-radius: 6px;
+  border: 1.5px solid var(--border-med);
+  flex-shrink: 0;
+  margin-top: 2px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.2s;
+  background: var(--bg2);
+}
+
+.check-item.done .checkbox {
+  background: var(--green);
+  border-color: var(--green);
+}
+
+.checkmark { display: none; color: #fff; font-size: 12px; font-weight: 700; }
+.check-item.done .checkmark { display: block; }
+
+.check-body { flex: 1; }
+.check-title {
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--text);
+  margin-bottom: 3px;
+  line-height: 1.4;
+}
+.check-item.done .check-title {
+  text-decoration: line-through;
+  color: var(--text3);
+}
+
+.check-sub {
+  font-size: 12px;
+  color: var(--text3);
+  line-height: 1.5;
+}
+
+/* ── CARDS ── */
+.card-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 12px;
+}
+
+.card {
+  background: var(--bg3);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 20px;
+}
+
+.card-icon {
+  font-size: 24px;
+  margin-bottom: 12px;
+}
+
+.card-title {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text);
+  margin-bottom: 6px;
+}
+
+.card-body {
+  font-size: 12px;
+  color: var(--text2);
+  line-height: 1.6;
+}
+
+/* ── TEMPLATE BOX ── */
+.template-box {
+  background: var(--bg3);
+  border: 1px solid var(--border);
+  border-left: 3px solid var(--amber);
+  border-radius: var(--radius);
+  padding: 20px 20px 20px 20px;
+  position: relative;
+}
+
+.template-label {
+  font-size: 10px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--amber);
+  margin-bottom: 12px;
+}
+
+.template-body {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 12px;
+  color: var(--text2);
+  line-height: 1.8;
+  white-space: pre-wrap;
+}
+
+.template-body strong {
+  color: var(--amber);
+  font-weight: 500;
+}
+
+.copy-btn {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  background: var(--bg4);
+  border: 1px solid var(--border);
+  color: var(--text3);
+  border-radius: 6px;
+  padding: 4px 10px;
+  font-size: 11px;
+  cursor: pointer;
+  font-family: 'Outfit', sans-serif;
+  transition: all 0.2s;
+}
+
+.copy-btn:hover { border-color: var(--border-med); color: var(--text2); }
+.copy-btn.copied { color: var(--green); border-color: rgba(76,175,80,0.4); }
+
+/* ── PRINCIPLE PILLS ── */
+.principle-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.principle-pill {
+  background: var(--bg3);
+  border: 1px solid var(--border);
+  border-radius: 100px;
+  padding: 6px 14px;
+  font-size: 12px;
+  color: var(--text2);
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.principle-pill-icon { font-size: 12px; }
+
+/* ── FORMULA BOX ── */
+.formula-box {
+  background: var(--bg3);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 24px;
+  margin-bottom: 16px;
+}
+
+.formula-steps {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.formula-step {
+  background: var(--amber-bg);
+  border: 1px solid rgba(232,160,32,0.25);
+  border-radius: 8px;
+  padding: 8px 14px;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--amber);
+}
+
+.formula-arrow {
+  color: var(--text3);
+  font-size: 16px;
+}
+
+/* ── INSIGHT BOX ── */
+.insight-box {
+  background: var(--amber-bg);
+  border: 1px solid rgba(232,160,32,0.2);
+  border-radius: var(--radius);
+  padding: 16px 20px;
+  display: flex;
+  gap: 14px;
+  align-items: flex-start;
+}
+
+.insight-icon { font-size: 20px; flex-shrink: 0; }
+
+.insight-body { font-size: 13px; color: var(--text2); line-height: 1.6; }
+.insight-body strong { color: var(--amber); font-weight: 500; }
+
+/* ── FOOTER NAV ── */
+.module-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 16px 40px;
+  border-top: 1px solid var(--border);
+  background: var(--bg2);
+}
+
+.footer-btn {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: none;
+  border: 1px solid var(--border);
+  color: var(--text2);
+  border-radius: var(--radius);
+  padding: 10px 20px;
+  font-family: 'Outfit', sans-serif;
+  font-size: 13px;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.footer-btn:hover:not(:disabled) { border-color: var(--border-med); color: var(--text); }
+.footer-btn:disabled { opacity: 0.3; cursor: default; }
+
+.footer-btn-next {
+  background: var(--amber);
+  border-color: var(--amber);
+  color: #0a0a08;
+  font-weight: 600;
+}
+
+.footer-btn-next:hover { background: #f0b030; border-color: #f0b030; }
+
+.footer-dots {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+}
+
+.footer-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--bg4);
+  border: 1px solid var(--border-med);
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.footer-dot.active { background: var(--amber); border-color: var(--amber); width: 20px; border-radius: 3px; }
+.footer-dot.done { background: var(--green); border-color: var(--green); }
+
+/* ── TAGS ── */
+.tag-amber { background: rgba(232,160,32,0.12); color: #E8A020; border: 1px solid rgba(232,160,32,0.25); }
+.tag-green  { background: rgba(76,175,80,0.1);  color: #66BB6A; border: 1px solid rgba(76,175,80,0.25); }
+.tag-blue   { background: rgba(91,155,213,0.1);  color: #7EB4E8; border: 1px solid rgba(91,155,213,0.25); }
+.tag-coral  { background: rgba(224,112,80,0.1);  color: #E07050; border: 1px solid rgba(224,112,80,0.25); }
+.tag-purple { background: rgba(155,110,220,0.1); color: #BB88EE; border: 1px solid rgba(155,110,220,0.25); }
+
+/* ── SCORE WIDGET ── */
+.score-widget {
+  background: var(--bg3);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 20px;
+}
+
+.score-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 12px;
+}
+
+.score-row:last-child { margin-bottom: 0; }
+
+.score-label { font-size: 12px; color: var(--text2); flex: 1; }
+
+.score-range {
+  -webkit-appearance: none;
+  appearance: none;
+  height: 4px;
+  background: var(--bg4);
+  border-radius: 2px;
+  outline: none;
+  flex: 1.5;
+  cursor: pointer;
+}
+
+.score-range::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 16px;
+  height: 16px;
+  background: var(--amber);
+  border-radius: 50%;
+  cursor: pointer;
+}
+
+.score-val {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 13px;
+  color: var(--amber);
+  font-weight: 500;
+  min-width: 24px;
+  text-align: right;
+}
+
+/* ── SCROLLBAR ── */
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: var(--bg2); }
+::-webkit-scrollbar-thumb { background: var(--bg4); border-radius: 3px; }
+::-webkit-scrollbar-thumb:hover { background: var(--text3); }
+
+/* ── ANIMATIONS ── */
+.module-body { animation: fadeUp 0.3s ease both; }
+@keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+.fade-in { animation: fadeIn 0.3s ease both; }
+
+/* ── RESPONSIVE ── */
+@media (max-width: 768px) {
+  .sidebar { display: none; }
+  .landing-hero { padding: 40px 24px; }
+  .hero-stats { gap: 24px; }
+  .module-body { padding: 20px 20px; }
+  .module-header { padding: 24px 20px; }
+  .module-footer { padding: 14px 20px; }
+  .landing-nav { padding: 16px 24px; }
+  .hero-title { font-size: 40px; }
+}
+</style>
+</head>
+<body>
+
+<!-- ══════════════════════════════════════════
+     LANDING PAGE
+═══════════════════════════════════════════ -->
+<div id="landing">
+  <div class="landing-grid"></div>
+  <div class="landing-glow"></div>
+
+  <nav class="landing-nav">
+    <div class="logo">
+      <div class="logo-mark">J</div>
+      The Offer Letter
+    </div>
+    <div style="font-size:12px;color:var(--text3);">7 Modules · Community-Built Playbook</div>
+  </nav>
+
+  <div class="landing-hero">
+    <div class="hero-badge">
+      <div class="hero-badge-dot"></div>
+      Operational System
+    </div>
+
+    <h1 class="hero-title">
+      The Offer Letter
+    </h1>
+
+    <p style="font-family:'JetBrains Mono',monospace;font-size:13px;color:var(--amber);letter-spacing:0.06em;margin-bottom:24px;animation:fadeUp 0.6s 0.15s ease both;">— By Bhavna Negi</p>
+
+    <p class="hero-sub">
+      A community-built system for landing roles that fit — built from first-principles by people who cracked it, now shared freely with everyone.
+    </p>
+
+    <div class="hero-modules">
+      <div class="module-pill"><span class="module-pill-num">01</span> Resume Command</div>
+      <div class="module-pill"><span class="module-pill-num">02</span> Skill Lab</div>
+      <div class="module-pill"><span class="module-pill-num">03</span> Recruiter Outreach</div>
+      <div class="module-pill"><span class="module-pill-num">04</span> Referral Hub</div>
+      <div class="module-pill"><span class="module-pill-num">05</span> Retrospective</div>
+      <div class="module-pill"><span class="module-pill-num">06</span> Interview Playbook</div>
+      <div class="module-pill"><span class="module-pill-num">07</span> Close & Follow-Up</div>
+    </div>
+
+    <button class="hero-cta" onclick="launchOS()">
+      Launch the OS
+      <span class="hero-cta-arrow">→</span>
+    </button>
+
+    <div class="hero-stats">
+      <div class="hero-stat">
+        <div class="hero-stat-num">7</div>
+        <div class="hero-stat-lbl">Modules</div>
+      </div>
+      <div class="hero-stat">
+        <div class="hero-stat-num">40+</div>
+        <div class="hero-stat-lbl">Tactics</div>
+      </div>
+      <div class="hero-stat">
+        <div class="hero-stat-num">6</div>
+        <div class="hero-stat-lbl">Templates</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════
+     APP SHELL
+═══════════════════════════════════════════ -->
+<div id="app">
+  <div class="app-topbar">
+    <div class="app-logo">
+      <div class="logo-mark" style="width:28px;height:28px;font-size:14px;">J</div>
+      The Offer Letter
+    </div>
+    <div class="topbar-progress">
+      <span id="topbar-label">0 / 43 complete</span>
+      <div class="topbar-bar">
+        <div class="topbar-bar-fill" id="topbar-fill" style="width:0%"></div>
+      </div>
+    </div>
+    <button class="topbar-back" onclick="goHome()">← Back to home</button>
+  </div>
+
+  <div class="app-body">
+    <!-- Sidebar -->
+    <div class="sidebar">
+      <div class="sidebar-section-label">The Offer Letter</div>
+      <div id="sidebar-nav"></div>
+      <div class="sidebar-footer">
+        <div class="overall-label">
+          <span>Overall Progress</span>
+          <span id="overall-pct">0%</span>
+        </div>
+        <div class="overall-bar">
+          <div class="overall-bar-fill" id="overall-fill" style="width:0%"></div>
+        </div>
+        <div style="font-size:11px;color:var(--text3)" id="overall-count">0 of 43 steps complete</div>
+      </div>
+    </div>
+
+    <!-- Main -->
+    <div class="main-content">
+      <div class="module-header">
+        <div class="module-header-meta">
+          <div class="module-num-badge" id="hdr-num">MODULE 01</div>
+          <div class="module-tag" id="hdr-tag"></div>
+          <div class="module-progress-text" id="hdr-progress"></div>
+        </div>
+        <div class="module-title" id="hdr-title"></div>
+        <div class="module-desc" id="hdr-desc"></div>
+        <div class="module-prog-bar">
+          <div class="module-prog-fill" id="hdr-prog-fill" style="width:0%"></div>
+        </div>
+      </div>
+
+      <div class="module-body" id="module-body"></div>
+
+      <div class="module-footer">
+        <button class="footer-btn" id="btn-prev" onclick="navigate(-1)">
+          ← Previous
+        </button>
+        <div class="footer-dots" id="footer-dots"></div>
+        <button class="footer-btn footer-btn-next" id="btn-next" onclick="navigate(1)">
+          Next →
+        </button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+// ═══════════════════════════════════════════
+// DATA
+// ═══════════════════════════════════════════
+const MODULES = [
+  {
+    id: 0,
+    num: "01",
+    icon: "📄",
+    title: "Resume Command Center",
+    tag: { label: "Foundation", cls: "tag-amber" },
+    desc: "Your resume is not a document — it's a positioning statement. One master resume, ruthlessly optimised, that makes a recruiter stop scrolling in 7 seconds.",
+    checks: [
+      { t: "Build one master resume — not endless versions", s: "Quality over quantity. A focused, polished resume beats 10 half-baked variations every time." },
+      { t: "Quantify every single impact", s: "Replace 'managed the roadmap' with 'led roadmap for 6-person team, cutting feature delivery time by 30%'. Numbers win." },
+      { t: "Your top third is your hook", s: "Recruiters spend 7 seconds — your value proposition must be immediately visible without scrolling." },
+      { t: "Mirror ATS keywords from the job description", s: "Use their exact phrases, not synonyms. If the JD says 'cross-functional', your resume says 'cross-functional'." },
+      { t: "Remove outdated or irrelevant roles ruthlessly", s: "Keep the last 10 years. Cut filler. Every line must earn its space." },
+      { t: "One page per 10 years of experience", s: "Two pages maximum, never three. Brevity signals clarity of thought." },
+    ],
+    cards: [
+      { icon: "🎯", title: "When to tweak", body: "Adjust your summary line and top 2 bullets to mirror the role. That's it. Never rebuild from scratch." },
+      { icon: "🚫", title: "When NOT to tweak", body: "Don't rewrite your full experience for every application. It dilutes quality and wastes hours." },
+      { icon: "⚡", title: "The 7-second test", body: "Cover your name and hand it to someone. In 7 seconds, can they tell you what you do and what impact you've made?" },
+    ],
+    template: {
+      label: "Before vs After — Bullet Rewrite Formula",
+      body: `BEFORE (weak):
+"Responsible for managing the product roadmap and working with engineering teams."
+
+AFTER (strong):
+"Owned end-to-end product roadmap for 3 core products — drove 40% reduction in time-to-ship through cross-functional sprint redesign with 8-person engineering team."`
+    }
+  },
+  {
+    id: 1,
+    num: "02",
+    icon: "⚡",
+    title: "Skill Enhancement Lab",
+    tag: { label: "Growth Engine", cls: "tag-blue" },
+    desc: "Skills without proof are just claims. This module is about building real capability, proving it with artifacts, and knowing exactly when you're ready to put it on your resume.",
+    checks: [
+      { t: "Map the 3 skills most valued in your target roles", s: "Read 10 job descriptions. Find the overlap. That intersection is your gap list." },
+      { t: "Run 4-week skill sprints — one skill at a time", s: "Depth over breadth. Hiring managers spot surface-level skills instantly in interviews." },
+      { t: "Build a proof artifact for every skill you claim", s: "GitHub repo, Notion case study, design portfolio, side project. Certificates alone don't count." },
+      { t: "Practice explaining skills out loud, not just in your head", s: "Record yourself for 2 minutes. If you stumble, the skill isn't ready." },
+      { t: "Only add a skill to resume when you can defend it 3 levels deep", s: "If you can't answer 3 follow-up questions fluently, don't list it." },
+      { t: "Connect every new skill to a real scenario story", s: "Interviewers always ask 'tell me about a time' — your learning project IS your answer." },
+    ],
+    formula: {
+      title: "Skill Proof Formula",
+      steps: ["Problem I faced", "Skill I applied", "Measurable outcome", "Principle I'd repeat"]
+    },
+    cards: [
+      { icon: "🔬", title: "Sprint structure", body: "Week 1: Learn fundamentals. Week 2: Build something real. Week 3: Teach it to someone. Week 4: Document and position." },
+      { icon: "📊", title: "Proof hierarchy", body: "Best: Working project with users. Good: Case study with numbers. Weak: Course completion certificate. Never: Just saying you know it." },
+      { icon: "🎙️", title: "The recording test", body: "Set a 2-minute timer. Explain the skill, why it matters, and how you've used it. If it's rough, the skill isn't interview-ready." },
+    ],
+    template: {
+      label: "Skill Story Template — STAR-P Format",
+      body: `Situation: [Context in one sentence — what was the environment?]
+
+Task: [What was the specific challenge or goal?]
+
+Action: [What did YOU specifically do — not the team?]
+
+Result: [Quantified outcome — metric, %, time, money]
+
+Principle: [The lesson you'd apply again — this is what makes it memorable]`
+    }
+  },
+  {
+    id: 2,
+    num: "03",
+    icon: "📡",
+    title: "Recruiter Outreach Engine",
+    tag: { label: "Outreach", cls: "tag-coral" },
+    desc: "Cold outreach only works when it's warm. Your message must earn a reply in a crowded inbox — by leading with them, not you, and making one clear ask.",
+    checks: [
+      { t: "Find the right recruiter — not just any HR contact", s: "Technical recruiter or hiring manager > generic HR. LinkedIn: 'Recruiter + [company]' filter." },
+      { t: "Subject line under 8 words with your unique angle", s: "'[Role] candidate — [your specific hook]'. Not 'Following up on opportunity' or 'Exploring roles at X'." },
+      { t: "Open with their context, not your story", s: "Reference a post they made, company news, or team milestone. Prove you've done the work to personalise." },
+      { t: "One clear ask per message — a 15-min call or a name", s: "Not a job. Not feedback. Not both. Reduce friction to the absolute minimum." },
+      { t: "Follow up exactly once after 5 business days", s: "One reminder keeps the door open. Two looks desperate. Track this." },
+      { t: "Log every outreach — date, name, status, follow-up date", s: "Your outreach is a pipeline. Manage it like one or you'll repeat efforts and lose track." },
+    ],
+    insight: {
+      body: "<strong>The golden rule:</strong> Make it easier for them to say yes than to say no. Every extra sentence, ambiguous ask, or vague pitch is friction that kills reply rates."
+    },
+    template: {
+      label: "Outreach Message — The Formula That Gets Read",
+      body: `Subject: [Role] candidate — [your specific angle in 4 words]
+
+Hi [Name],
+
+I saw your [post / comment / article] on [topic] — it matches how I think about [specific angle].
+
+I'm a [your title] with [X years / specific experience] in [relevant area]. I'm exploring [Company] specifically because [one specific reason — show you've researched them].
+
+Would a 15-minute call work to see if there's a fit? Happy to share my work upfront.
+
+[Your name]`
+    }
+  },
+  {
+    id: 3,
+    num: "04",
+    icon: "🔗",
+    title: "Network Referral Hub",
+    tag: { label: "Highest ROI", cls: "tag-green" },
+    desc: "Referrals give you 5-10x higher interview conversion. This is the highest-ROI activity in your entire job search. Always try this before cold outreach.",
+    checks: [
+      { t: "Always try referral before cold outreach — every single time", s: "Most companies fast-track referred candidates directly to the phone screen, bypassing ATS filters entirely." },
+      { t: "Map your 2nd-degree network to your target companies", s: "LinkedIn: '2nd connections + Company filter'. You're almost always closer than you think." },
+      { t: "Warm up the connection with one genuine interaction first", s: "A thoughtful comment, a DM on their content, or a congratulation on a milestone. One touchpoint before the ask." },
+      { t: "Make it effortless for them to refer you", s: "Send a 3-sentence pitch they can forward + your resume attached. Never make them write something from scratch." },
+      { t: "Ask for the specific thing — a referral for a specific role", s: "'Would you be open to referring me to [Role, Req #]?' beats 'do you know anyone there?'" },
+      { t: "Follow up and thank them regardless of outcome", s: "Tell them what happened. Your network compounds over years — maintain it like an asset." },
+    ],
+    cards: [
+      { icon: "📈", title: "Referral conversion rate", body: "Referred candidates are hired at 2-4x the rate of direct applicants. Referral is not a nice-to-have — it's your primary channel." },
+      { icon: "🤝", title: "Warm-up rule", body: "One genuine interaction before the ask. Comment on their content, congratulate them, or share something relevant. Cold asks feel transactional." },
+      { icon: "📎", title: "Make it a one-click refer", body: "Draft the forwarding email for them. Include your pitch, role link, and resume. Reduce their effort to zero." },
+    ],
+    template: {
+      label: "Referral Request Message",
+      body: `Hi [Name],
+
+Hope you're well — I noticed you're at [Company] and I saw they're hiring for [Role].
+
+It lines up very closely with my background in [specific experience], and [Company] is a place I've specifically been wanting to work because [genuine reason].
+
+Would you be open to a referral, or pointing me to the right person? I've drafted a short note below + attached my resume to make it as easy as possible — no pressure at all either way.
+
+Thanks so much,
+[Your name]
+
+---
+[3-sentence pitch for them to forward]`
+    }
+  },
+  {
+    id: 4,
+    num: "05",
+    icon: "🔍",
+    title: "Self-Retrospective Protocol",
+    tag: { label: "Iteration Loop", cls: "tag-purple" },
+    desc: "Most candidates never debrief. That's why they make the same mistakes in round after round. This module turns every session — good or bad — into an upgrade to your playbook.",
+    checks: [
+      { t: "Debrief within 30 minutes of every interview or call", s: "Memory degrades fast. Your sharpest observations are in the first 30 minutes. Set a phone reminder before you leave the building." },
+      { t: "Capture: what questions surprised you?", s: "These become tomorrow's prep list. If it surprised you once, it will surprise you again if you don't prepare it." },
+      { t: "Rate your own answers honestly from 1 to 5", s: "Not 'did they like me' but 'was my answer specific, evidence-based, and clearly relevant?'" },
+      { t: "Identify your single weakest moment — and rewrite the answer now", s: "Write the answer you wish you'd given. The act of writing it locks it in before the next round." },
+      { t: "Note what felt natural and doubled down on", s: "Your strengths are signal. Amplify them deliberately in the next session." },
+      { t: "Update your playbook after every interview — every single one", s: "Your operating system improves each pass. This is how the system compounds over time." },
+    ],
+    scoreWidget: true,
+    template: {
+      label: "Post-Interview Debrief Log — Copy & Fill",
+      body: `Date: ___________  Company: ___________  Role: ___________  Round: ___
+
+━━━ QUESTIONS THAT SURPRISED ME ━━━
+1.
+2.
+3.
+
+━━━ WEAKEST MOMENT ━━━
+Question: ___________
+What I said: ___________
+What I should have said: ___________
+
+━━━ STRONGEST MOMENT ━━━
+What worked and why: ___________
+
+━━━ GAP TO CLOSE BEFORE NEXT ROUND ━━━
+One specific thing to prepare: ___________
+
+━━━ PLAYBOOK UPDATE ━━━
+New story / answer to add: ___________`
+    }
+  },
+  {
+    id: 5,
+    num: "06",
+    icon: "🎯",
+    title: "Interview Playbook",
+    tag: { label: "Execution", cls: "tag-blue" },
+    desc: "Every interview question is a problem to solve — not a test to pass. This module builds your reusable story arsenal and the strategic framework to deploy them precisely.",
+    checks: [
+      { t: "Reframe every question as a problem-solving opportunity", s: "'Tell me about yourself' = how do I position my story for exactly this role and company?" },
+      { t: "Build 5 reusable STAR-P stories that cover 80% of all questions", s: "Leadership, failure, conflict, high-impact moment, growth. Every story should stretch across 3+ questions." },
+      { t: "Research the company's current challenge — connect your story to their world", s: "Don't just tell your story. Show how your past experience maps to their specific problem right now." },
+      { t: "Use the STAR-P framework: add the Principle", s: "Situation → Task → Action → Result → Principle (the meta-lesson you'd apply again). This is what separates great candidates." },
+      { t: "Close every interview actively before you leave", s: "'Is there anything about my background that gives you pause?' Address objections in the room, not in an anxious email afterward." },
+      { t: "Prepare 2 smart closing questions about their world", s: "Ask about their biggest current challenge and how success is measured in 90 days. Shows strategic thinking." },
+    ],
+    formula: {
+      title: "STAR-P Story Framework",
+      steps: ["Situation", "Task", "Action (YOU)", "Result (quantified)", "Principle (the lesson)"]
+    },
+    cards: [
+      { icon: "🃏", title: "The story bank", body: "5 stories × 3 angles = 15 questions covered. Label each story by theme. Mix and match based on what the interview calls for." },
+      { icon: "🔄", title: "Question translation", body: "'Why do you want this role?' → 'Here's the specific problem I've been solving for, and here's why this company's version of that problem excites me.'" },
+      { icon: "⚡", title: "The closing move", body: "Always end with: 'Is there anything about my background that gives you pause?' Most candidates don't ask. You'll stand out." },
+    ],
+    template: {
+      label: "Story Bank Template — Build Before Each Interview",
+      body: `STORY 1: [Label — e.g. 'Leading through ambiguity']
+Situation: ___________
+Task: ___________
+Action (I specifically...): ___________
+Result: [metric / outcome]: ___________
+Principle (the lesson): ___________
+Works for: [Leadership / Initiative / Problem-solving / ...]
+
+STORY 2: [Label — e.g. 'Owning a failure']
+...
+
+Questions this story answers:
+→ Tell me about a time you failed
+→ Tell me about a difficult stakeholder
+→ What's your biggest weakness (reframe)`
+    }
+  },
+  {
+    id: 6,
+    num: "07",
+    icon: "✉️",
+    title: "Close & Follow-Up System",
+    tag: { label: "Finish Strong", cls: "tag-green" },
+    desc: "The interview doesn't end when you leave the room. The follow-up is where you reinforce fit, handle objections you missed, and stay top of mind when decisions are made.",
+    checks: [
+      { t: "Send a follow-up email within 24 hours — not LinkedIn", s: "Email is more professional, harder to miss, and creates a paper trail. LinkedIn messages get buried." },
+      { t: "Reference one specific thing from the conversation", s: "Not 'thank you for your time'. Mention a specific problem you discussed or an insight they shared. Proves you listened." },
+      { t: "Reinforce your fit in one sentence — briefly and confidently", s: "Restate why you're the right person. Don't be generic. Be specific to what came up in the interview." },
+      { t: "If rejected, ask for honest feedback", s: "'What could I have done better?' Most people won't ask. The ones who do often get remembered for the next opening." },
+      { t: "Keep the door open graciously — rejections expire", s: "A rejection today is a referral or a rehire in 12-18 months. Stay professional and warm always." },
+      { t: "Log the outcome and extract the lesson before moving on", s: "Win or lose, update your playbook. This is how the OS gets smarter with every cycle." },
+    ],
+    insight: {
+      body: "<strong>The follow-up compounds:</strong> Sending a specific, thoughtful follow-up email after every interview is a habit fewer than 20% of candidates have. It's one of the highest-return, lowest-effort moves in this entire OS."
+    },
+    template: {
+      label: "Follow-Up Email — The Template That Works",
+      body: `Subject: Following up — [Role Title], [Your Name]
+
+Hi [Name],
+
+Thanks for the conversation today. I especially appreciated your point on [specific thing they said] — it gave me a clearer sense of how the team thinks about [challenge].
+
+It reinforced my sense that my work in [specific experience] maps directly to what you're building. I'm genuinely excited about the opportunity.
+
+Happy to answer any follow-up questions or share additional examples of my work.
+
+Best,
+[Your name]
+
+---
+P.S. If you're open to it, I'd love to stay in touch regardless of how this progresses.`
+    }
+  }
+];
+
+// ═══════════════════════════════════════════
+// STATE
+// ═══════════════════════════════════════════
+let current = 0;
+const checked = MODULES.map(m => new Array(m.checks.length).fill(false));
+
+function save() {
+  try { localStorage.setItem('jos_checked', JSON.stringify(checked)); } catch(e){}
+}
+
+function load() {
+  try {
+    const d = JSON.parse(localStorage.getItem('jos_checked') || 'null');
+    if (d && d.length === checked.length) {
+      d.forEach((arr, i) => arr.forEach((v, j) => { if (checked[i] && j < checked[i].length) checked[i][j] = v; }));
+    }
+  } catch(e){}
+}
+
+load();
+
+// ═══════════════════════════════════════════
+// PROGRESS
+// ═══════════════════════════════════════════
+function totalChecks() {
+  return checked.flat().length;
+}
+
+function totalDone() {
+  return checked.flat().filter(Boolean).length;
+}
+
+function modulePct(i) {
+  const c = checked[i];
+  return c.length ? Math.round(c.filter(Boolean).length / c.length * 100) : 0;
+}
+
+function overallPct() {
+  const t = totalChecks();
+  return t ? Math.round(totalDone() / t * 100) : 0;
+}
+
+// ═══════════════════════════════════════════
+// RENDER
+// ═══════════════════════════════════════════
+function renderAll() {
+  renderTopbar();
+  renderSidebar();
+  renderModule();
+}
+
+function renderTopbar() {
+  const done = totalDone(), total = totalChecks(), pct = overallPct();
+  document.getElementById('topbar-label').textContent = `${done} / ${total} complete`;
+  document.getElementById('topbar-fill').style.width = pct + '%';
+}
+
+function renderSidebar() {
+  const pct = overallPct();
+  document.getElementById('overall-pct').textContent = pct + '%';
+  document.getElementById('overall-fill').style.width = pct + '%';
+  document.getElementById('overall-count').textContent = `${totalDone()} of ${totalChecks()} steps complete`;
+
+  document.getElementById('sidebar-nav').innerHTML = MODULES.map((m, i) => {
+    const p = modulePct(i);
+    const done = p === 100;
+    return `<div class="nav-module${i===current?' active':''}" onclick="gotoModule(${i})">
+      <div class="nav-module-icon">${m.icon}</div>
+      <div class="nav-module-info">
+        <div class="nav-module-num">MODULE ${m.num}</div>
+        <div class="nav-module-name">${m.title}</div>
+      </div>
+      ${done ? '<div class="nav-module-check">✓</div>' : (p>0 ? `<div style="font-size:10px;color:var(--amber);font-family:'JetBrains Mono',monospace">${p}%</div>` : '')}
+    </div>`;
+  }).join('');
+}
+
+function renderModule() {
+  const m = MODULES[current];
+  const pct = modulePct(current);
+  const done = checked[current].filter(Boolean).length;
+  const total = checked[current].length;
+
+  // Header
+  document.getElementById('hdr-num').textContent = `MODULE ${m.num}`;
+  document.getElementById('hdr-tag').textContent = m.tag.label;
+  document.getElementById('hdr-tag').className = `module-tag ${m.tag.cls}`;
+  document.getElementById('hdr-progress').textContent = `${done} / ${total} complete`;
+  document.getElementById('hdr-title').textContent = m.title;
+  document.getElementById('hdr-desc').textContent = m.desc;
+  document.getElementById('hdr-prog-fill').style.width = pct + '%';
+
+  // Footer dots
+  document.getElementById('footer-dots').innerHTML = MODULES.map((_, i) => {
+    const p = modulePct(i);
+    return `<div class="footer-dot${i===current?' active':(p===100?' done':'')}" onclick="gotoModule(${i})"></div>`;
+  }).join('');
+
+  document.getElementById('btn-prev').disabled = current === 0;
+  const nextBtn = document.getElementById('btn-next');
+  nextBtn.textContent = current === MODULES.length - 1 ? 'Finish ✓' : 'Next →';
+
+  // Body
+  let html = '';
+
+  // Checklist
+  html += `<div class="section-heading"><div class="section-heading-label">Checklist — ${pct}% complete</div><div class="section-heading-line"></div></div>`;
+  html += `<div class="checklist">`;
+  m.checks.forEach((c, ci) => {
+    html += `<div class="check-item${checked[current][ci]?' done':''}" onclick="toggleCheck(${ci})">
+      <div class="checkbox"><span class="checkmark">✓</span></div>
+      <div class="check-body">
+        <div class="check-title">${c.t}</div>
+        <div class="check-sub">${c.s}</div>
+      </div>
+    </div>`;
+  });
+  html += `</div>`;
+
+  // Formula (if exists)
+  if (m.formula) {
+    html += `<div class="section-heading" style="margin-top:28px"><div class="section-heading-label">${m.formula.title}</div><div class="section-heading-line"></div></div>`;
+    html += `<div class="formula-box">
+      <div class="formula-steps">`;
+    m.formula.steps.forEach((s, i) => {
+      if (i > 0) html += `<div class="formula-arrow">→</div>`;
+      html += `<div class="formula-step">${s}</div>`;
+    });
+    html += `</div></div>`;
+  }
+
+  // Score widget (module 5 only)
+  if (m.scoreWidget) {
+    html += `<div class="section-heading" style="margin-top:28px"><div class="section-heading-label">Interview Self-Score</div><div class="section-heading-line"></div></div>`;
+    html += `<div class="score-widget">
+      ${['Clarity of answers','Specific examples used','Energy & presence','Question quality at close','Overall confidence'].map((lbl,i) =>
+        `<div class="score-row">
+          <div class="score-label">${lbl}</div>
+          <input type="range" class="score-range" min="1" max="5" value="3" oninput="this.nextElementSibling.textContent=this.value" step="1">
+          <div class="score-val">3</div>
+        </div>`).join('')}
+    </div>`;
+  }
+
+  // Insight (if exists)
+  if (m.insight) {
+    html += `<div class="insight-box" style="margin-top:20px">
+      <div class="insight-icon">💡</div>
+      <div class="insight-body">${m.insight.body}</div>
+    </div>`;
+  }
+
+  // Cards (if exists)
+  if (m.cards) {
+    html += `<div class="section-heading" style="margin-top:28px"><div class="section-heading-label">Key Principles</div><div class="section-heading-line"></div></div>`;
+    html += `<div class="card-grid">`;
+    m.cards.forEach(c => {
+      html += `<div class="card">
+        <div class="card-icon">${c.icon}</div>
+        <div class="card-title">${c.title}</div>
+        <div class="card-body">${c.body}</div>
+      </div>`;
+    });
+    html += `</div>`;
+  }
+
+  // Template
+  if (m.template) {
+    html += `<div class="section-heading" style="margin-top:28px"><div class="section-heading-label">Template</div><div class="section-heading-line"></div></div>`;
+    html += `<div class="template-box">
+      <div class="template-label">${m.template.label}</div>
+      <button class="copy-btn" onclick="copyTemplate(this, ${current})">Copy</button>
+      <div class="template-body">${m.template.body.replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/\*\*(.*?)\*\*/g,'<strong>$1</strong>')}</div>
+    </div>`;
+  }
+
+  html += `<div style="height:40px"></div>`;
+
+  document.getElementById('module-body').innerHTML = html;
+  document.getElementById('module-body').scrollTop = 0;
+}
+
+function copyTemplate(btn, idx) {
+  const text = MODULES[idx].template.body;
+  navigator.clipboard.writeText(text).then(() => {
+    btn.textContent = 'Copied!';
+    btn.classList.add('copied');
+    setTimeout(() => { btn.textContent = 'Copy'; btn.classList.remove('copied'); }, 2000);
+  });
+}
+
+// ═══════════════════════════════════════════
+// INTERACTIONS
+// ═══════════════════════════════════════════
+function toggleCheck(ci) {
+  checked[current][ci] = !checked[current][ci];
+  save();
+  renderAll();
+}
+
+function gotoModule(i) {
+  current = i;
+  renderAll();
+}
+
+function navigate(dir) {
+  current = Math.max(0, Math.min(MODULES.length - 1, current + dir));
+  renderAll();
+}
+
+function launchOS() {
+  document.getElementById('landing').style.display = 'none';
+  document.getElementById('app').classList.add('visible');
+  renderAll();
+}
+
+function goHome() {
+  document.getElementById('landing').style.display = 'flex';
+  document.getElementById('app').classList.remove('visible');
+}
+</script>
+</body>
+</html>
